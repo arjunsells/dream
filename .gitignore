@@ -1,0 +1,15 @@
+codex-run*.log
+claude-run*.log
+*.log
+JOB*.md
+CLAUDE-JOB*.md
+.env*
+auth.json
+node_modules/
+__pycache__/
+.qa/
+# Local notes about a personal AI proxy (machine names, paths): never in the public repo.
+AI-PROXY.md
+
+*.err
+V*-PROGRESS.md

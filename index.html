@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#060606">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Dream">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description" content="Dream. Fuel your next level.">
+    <title>Dream</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="./icons/icon-192.png">
+    <link rel="stylesheet" href="./theme12.css">
+    <script src="./icons8.js" defer></script>
+    <script src="./motion8.js" defer></script>
+    <script src="./charts8.js" defer></script>
+    <script src="./game10.js" defer></script>
+    <script src="./scan9.js" defer></script>
+    <script src="./food9.js" defer></script>
+    <script src="./plan11.js" defer></script>
+    <script src="./train10.js" defer></script>
+    <script src="./quest12.js" defer></script>
+    <script src="./gym11.js" defer></script>
+    <script src="./builder11.js" defer></script>
+    <script src="./ux12.js" defer></script>
+    <script src="./app12.js" defer></script>
+    <script src="./scan12.js" defer></script>
+  </head>
+  <body>
+    <div class="app ch-app">
+      <main>
+        <section id="today" class="view ch-view">
+          <header class="date-header ch-datebar">
+            <div class="ch-datebar__title">
+              <img class="dream-wordmark" src="./icons/logo.png" alt="Dream">
+              <p class="ch-eyebrow"><b id="day-title">Today</b><span id="date-label"></span></p>
+              <h1 class="ch-datebar__day" id="journey-day">Day 1</h1>
+            </div>
+            <span id="home-streak" class="ch-chip ch-chip--streak"></span>
+            <button id="return-today" type="button" class="ch-datebar__today" hidden>Today</button>
+            <button id="open-settings" type="button" class="ch-datebar__gear" aria-label="Settings"><i data-icon="gear" data-size="24"></i></button>
+          </header>
+          <div id="day-page" class="ch-page">
+            <div id="week" class="ch-week" role="group" aria-label="Days this week"></div>
+            <div id="first" class="ch-first">
+              <!-- v12: the hero. Calories left, big, with its ring; a tap shows what was eaten instead (and back). -->
+              <button id="left-line" type="button" class="ch-hero" aria-pressed="false">
+                <span class="ch-hero__words" id="calorie-left">
+                  <b class="ch-hero__num" id="remaining">2,000</b>
+                  <span class="ch-hero__label" id="remaining-label">Calories left</span>
+                  <span class="ch-hero__sub" id="phase-line"></span>
+                </span>
+                <span class="ch-dial ch-dial--hero" id="kcal-dial" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="ch-dial__track" cx="50" cy="50" r="43"/><circle class="ch-dial__fill" cx="50" cy="50" r="43" pathLength="100"/></svg><i data-icon="flame" data-size="30"></i></span>
+              </button>
+              <div class="ch-macro3" id="macros">
+                <div class="ch-macro ch-macro--p" id="protein-card" role="img" aria-label="Protein">
+                  <b class="ch-macro__num"><span id="protein-left">150</span><small>g</small></b>
+                  <span class="ch-macro__label" id="protein-left-label">Protein left</span>
+                  <span class="ch-dial ch-dial--sm" id="protein-dial" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="ch-dial__track" cx="50" cy="50" r="40"/><circle class="ch-dial__fill" cx="50" cy="50" r="40" pathLength="100"/></svg><i class="ch-glyph ch-glyph--protein"></i></span>
+                </div>
+                <div class="ch-macro ch-macro--c" id="carbs-card" role="img" aria-label="Carbs">
+                  <b class="ch-macro__num"><span id="carbs-left">200</span><small>g</small></b>
+                  <span class="ch-macro__label" id="carbs-left-label">Carbs left</span>
+                  <span class="ch-dial ch-dial--sm" id="carbs-dial" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="ch-dial__track" cx="50" cy="50" r="40"/><circle class="ch-dial__fill" cx="50" cy="50" r="40" pathLength="100"/></svg><i class="ch-glyph ch-glyph--carbs"></i></span>
+                </div>
+                <div class="ch-macro ch-macro--f" id="fat-card" role="img" aria-label="Fat">
+                  <b class="ch-macro__num"><span id="fat-left">67</span><small>g</small></b>
+                  <span class="ch-macro__label" id="fat-left-label">Fat left</span>
+                  <span class="ch-dial ch-dial--sm" id="fat-dial" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="ch-dial__track" cx="50" cy="50" r="40"/><circle class="ch-dial__fill" cx="50" cy="50" r="40" pathLength="100"/></svg><i class="ch-glyph ch-glyph--fat"></i></span>
+                </div>
+              </div>
+              <div id="water-slot"></div>
+              <section id="goto12" class="ch-goto" aria-labelledby="goto12-title">
+                <div class="ch-goto__head"><h2 id="goto12-title" class="ch-h">Go-tos</h2><p id="goto12-sum" class="ch-goto__sum" aria-live="polite"></p><button id="goto12-add" type="button" class="ch-btn ch-btn--sm">Add go-to</button></div>
+                <ul id="goto12-list" class="ch-goto__list"></ul>
+              </section>
+              <section id="planned12" class="ch-planned" aria-labelledby="planned12-title" hidden>
+                <h2 id="planned12-title" class="ch-h">Planned today</h2>
+                <ul id="planned12-list" class="ch-planned__list"></ul>
+              </section>
+              <section id="now" class="ch-now" aria-labelledby="now-title"></section>
+            </div>
+            <div id="after-now" class="ch-flow ch-after"></div>
+            <section class="ch-recent" aria-labelledby="recent-title">
+              <h2 class="ch-h ch-recent__h" id="recent-title">Recently eaten</h2>
+              <ul id="recent12" class="ch-recent__list"></ul>
+            </section>
+          </div>
+        </section>
+        <section id="training" class="view ch-view" hidden>
+          <header class="ch-datebar">
+            <div class="ch-datebar__title">
+              <p class="ch-eyebrow"><b id="training-day-title"></b><span id="training-date-label"></span></p>
+              <h1 class="ch-datebar__day">Gym</h1>
+            </div>
+            <button id="training-today" type="button" class="ch-datebar__today" hidden>Today</button>
+          </header>
+          <div id="training-page" class="ch-page">
+            <div id="training-content" class="ch-flow"></div>
+          </div>
+        </section>
+        <section id="history" class="view ch-view" hidden>
+          <header class="ch-datebar">
+            <div class="ch-datebar__title"><h1 class="ch-datebar__day">Progress</h1></div>
+          </header>
+          <div class="ch-tiles" aria-label="Streaks">
+            <div class="ch-tile ch-tile--streak">
+              <span class="ch-tile__icon" aria-hidden="true"><i data-icon="flame" data-size="30"></i></span>
+              <span class="ch-tile__v"><span id="streak-count">0</span></span>
+              <span class="ch-tile__k">Day streak</span>
+              <span class="ch-tile__s" id="streak"></span>
+            </div>
+            <div class="ch-tile ch-tile--water">
+              <span class="ch-tile__icon" aria-hidden="true"><i data-icon="drop" data-size="28"></i></span>
+              <span class="ch-tile__v"><span id="water-streak">0</span></span>
+              <span class="ch-tile__k">Water streak</span>
+              <span class="ch-tile__s" id="water-streak-s"></span>
+            </div>
+          </div>
+          <div id="charts" class="ch-flow"></div>
+          <div class="ch-section">
+            <h2 class="ch-h">Workouts</h2>
+            <span id="workout-count"></span>
+          </div>
+          <ul id="workouts" class="ch-list ch-rows workouts"></ul>
+          <div class="ch-section">
+            <h2 class="ch-h">Records</h2>
+            <span id="pr-count"></span>
+          </div>
+          <ul id="records" class="ch-list records"></ul>
+          <div id="charts-more" class="ch-flow"></div>
+        </section>
+        <section id="settings" class="view ch-view" hidden>
+          <header class="ch-datebar">
+            <div class="ch-datebar__title"><h1 class="ch-datebar__day">Settings</h1></div>
+            <button id="close-settings" type="button" class="ch-datebar__done">Done</button>
+          </header>
+          <h2 class="ch-list-h">Look</h2>
+          <div id="arcade-settings" class="ch-list"></div>
+          <form id="settings-form" class="ch-group">
+            <h2 class="ch-list-h">Goals</h2>
+            <div class="ch-list">
+              <label class="ch-cell"><span class="ch-cell__title">Day 1</span><input class="ch-input" id="journey-start-date" type="date" required aria-label="Journey start date, day 1"></label>
+              <label class="ch-cell"><span class="ch-cell__title">Phase</span>
+                <select class="ch-input" id="phase">
+                  <option value="custom">Custom goals</option>
+                  <option value="auto">Automatic phases</option>
+                  <option value="cut">Cut</option>
+                  <option value="reset">Reset</option>
+                  <option value="bulk">Bulk</option>
+                </select>
+              </label>
+              <label class="ch-cell"><span class="ch-cell__title">Calories</span><input class="ch-input" id="daily-target" type="number" inputmode="numeric" required min="1" max="50000"><span class="ch-cell__unit">kcal</span></label>
+              <label class="ch-cell"><span class="ch-cell__title">Protein</span><input class="ch-input" id="protein-goal" type="number" inputmode="decimal" required min="1" max="5000" step="0.1"><span class="ch-cell__unit">g</span></label>
+              <label class="ch-cell"><span class="ch-cell__title">Carbs</span><input class="ch-input" id="carbs-goal" type="number" inputmode="decimal" required min="1" max="5000" step="0.1"><span class="ch-cell__unit">g</span></label>
+              <label class="ch-cell"><span class="ch-cell__title">Fat</span><input class="ch-input" id="fat-goal" type="number" inputmode="decimal" required min="1" max="5000" step="0.1"><span class="ch-cell__unit">g</span></label>
+            </div>
+            <button class="primary ch-btn ch-btn--primary ch-btn--block">Save goals</button>
+          </form>
+          <div id="day-settings" class="ch-group"></div>
+          <div id="phase-settings" class="ch-group"></div>
+          <h2 class="ch-list-h">AI estimates</h2>
+          <div class="ch-list ch-ai" id="advanced-settings">
+            <details class="ch-sub" id="ai-more">
+              <summary>Advanced</summary>
+              <div class="ch-aistatus" id="ai-status" role="status">
+                <span class="ch-cell__value"><i class="ch-dot" id="ai-dot" aria-hidden="true"></i><strong id="ai-status-title">Off</strong></span>
+                <p id="ai-status-text">Add your own endpoint to enable photo estimates.</p>
+              </div>
+              <div class="ch-advanced__actions">
+                <button id="ai-test" type="button" class="ch-btn ch-btn--sm" hidden>Test</button>
+                <button id="ai-disconnect" type="button" class="ch-btn ch-btn--sm ch-btn--danger" hidden>Disconnect</button>
+              </div>
+              <label class="ch-label" for="ai-proxy">Proxy URL</label>
+              <input class="ch-input" id="ai-proxy" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://your-proxy.example">
+              <label class="ch-label" for="ai-token">Access token</label>
+              <input class="ch-input" id="ai-token" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Not set">
+              <p class="ch-hint">The app posts <code>{image, text}</code> with an <code>X-Dream-Token</code> header and expects <code>{name, grams, kcal, protein_g, carbs_g, fat_g}</code> back. See the README.</p>
+              <label class="ch-label" for="ai-key">Your own OpenAI key</label>
+              <input class="ch-input" id="ai-key" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Paste key">
+              <p class="ch-hint">Used when no proxy URL is saved. Kept in this browser, never in a backup.</p>
+            </details>
+          </div>
+          <h2 class="ch-list-h">Data</h2>
+          <div id="data-settings" class="ch-list"></div>
+          <p class="ch-list-f">Your journal lives on this device. A backup may hold private measurements; AI settings are never in it. Safari: Share → Add to Home Screen. <span id="offline-status">Preparing offline access…</span></p>
+          <h2 class="ch-list-h">How it works</h2>
+          <div id="help-settings" class="ch-list"></div>
+          <section class="ch-version" aria-label="About Dream"><img class="dream-wordmark" src="./icons/logo.png" alt="Dreamnalot"><p>Dream · A private food and workout journal.</p></section>
+        </section>
+      </main>
+      <div class="ch-dock-scrim" aria-hidden="true"></div>
+      <nav class="ch-tabbar" aria-label="Main navigation">
+        <button class="tab ch-tab" type="button" data-view="today" aria-current="page">
+          <span class="ch-tab__icon"><i data-icon="rings" data-size="25" aria-hidden="true"></i></span>
+          <span class="ch-tab__label">Today</span>
+        </button>
+        <button id="open-camera" class="ch-camera-tab" type="button" aria-label="Scan or add food"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+        <button class="tab ch-tab" type="button" data-view="training">
+          <span class="ch-tab__icon"><i data-icon="training" data-size="26" aria-hidden="true"></i></span>
+          <span class="ch-tab__label">Gym</span>
+        </button>
+        <button class="tab ch-tab" type="button" data-view="history">
+          <span class="ch-tab__icon"><i data-icon="progress" data-size="26" aria-hidden="true"></i></span>
+          <span class="ch-tab__label">Progress</span>
+        </button>
+      </nav>
+
+      <dialog class="ch-sheet" id="scan-sheet" aria-labelledby="scan-title">
+        <div class="ch-sheet__grip" aria-hidden="true"></div>
+        <div class="sheet-heading ch-sheet__head">
+          <h2 id="scan-title" class="ch-sheet__title">Ask AI</h2>
+          <button type="button" class="ch-sheet__close" data-close="scan-sheet" aria-label="Close"><i data-icon="xmark" data-size="22"></i></button>
+        </div>
+        <div class="ch-sheet__body">
+          <section id="scan" data-mode="camera">
+            <div id="camera-panel">
+              <div class="ch-photo" id="photo-preview" hidden>
+                <img id="photo-image" alt="Your food photo">
+                <button id="photo-clear" type="button" class="ch-photo__clear" aria-label="Remove photo"><i data-icon="xmark" data-size="14"></i></button>
+              </div>
+              <button id="camera-button" type="button" class="primary ch-btn ch-btn--primary ch-btn--block"><i data-icon="camera" data-size="20"></i><span id="camera-label">Take or choose a photo</span></button>
+              <input type="file" accept="image/*" id="photo-input" hidden>
+              <div class="ch-field">
+                <label class="ch-label" for="food-description">What is it?</label>
+                <textarea class="ch-input" id="food-description" maxlength="500" placeholder="200 g chicken with potatoes"></textarea>
+              </div>
+              <button id="describe-button" type="button" class="secondary ch-btn ch-btn--block" hidden>Estimate</button>
+              <div id="snap-analysing" class="ch-analysing" hidden>
+                <div class="ch-analysing__art" aria-hidden="true">
+                  <img id="analysing-image" alt="" hidden>
+                  <span class="ch-analysing__glyph"><i data-icon="sparkles" data-size="40"></i></span>
+                  <i class="ch-analysing__sweep"></i>
+                </div>
+                <div class="ch-analysing__words" role="status" aria-live="polite">
+                  <strong id="analysing-title">Analysing…</strong>
+                  <p id="analysing-text">About 10 s</p>
+                </div>
+                <div class="ch-analysing__bar" aria-hidden="true"><i></i></div>
+                <button id="analysing-cancel" type="button" class="ch-btn ch-btn--sm">Cancel</button>
+              </div>
+              <div id="snap-ways" class="ch-ways" hidden>
+                <div class="ch-ways__head" role="status"><strong id="snap-ways-title">Find it</strong><p id="snap-ways-text"></p></div>
+                <button id="snap-setup" type="button" class="ch-btn ch-btn--primary ch-btn--block" hidden><i data-icon="key" data-size="20"></i>Set up AI</button>
+                <div class="ch-ways__actions">
+                  <button type="button" class="ch-way" data-snap="search"><i data-icon="magnifier"></i>Search</button>
+                  <button type="button" class="ch-way" data-snap="barcode"><i data-icon="barcode"></i>Barcode</button>
+                  <button type="button" class="ch-way" data-snap="manual"><i data-icon="pencil"></i>Type it</button>
+                </div>
+              </div>
+              <p class="ch-hint" id="snap-hint"></p>
+            </div>
+            <div id="barcode-panel">
+              <button id="barcode-camera" type="button" class="primary ch-btn ch-btn--primary ch-btn--block"><i data-icon="camera" data-size="20"></i>Open camera</button>
+              <video id="barcode-video" muted playsinline hidden></video>
+              <button id="stop-camera" type="button" class="ch-link" hidden>Stop camera</button>
+              <form id="barcode-form">
+                <label class="ch-sr" for="barcode">Barcode digits</label>
+                <div class="ch-search">
+                  <i data-icon="barcode" data-size="18"></i>
+                  <input id="barcode" inputmode="numeric" pattern="[0-9]{8,14}" required placeholder="Or type the digits">
+                  <button type="submit">Find</button>
+                </div>
+              </form>
+              <p id="scan-status" role="status" class="ch-hint"></p>
+              <div id="food-state" hidden></div>
+              <p class="ch-hint" id="food-credit">
+                Food data:
+                <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a>
+                · check the label.
+              </p>
+            </div>
+          </section>
+        </div>
+      </dialog>
+
+      <dialog class="ch-sheet" id="detail-sheet" aria-labelledby="detail-title">
+        <div class="ch-sheet__grip" aria-hidden="true"></div>
+        <div class="sheet-heading ch-sheet__head">
+          <h2 id="detail-title" class="ch-sheet__title">Details</h2>
+          <button type="button" class="ch-sheet__close" data-close="detail-sheet" aria-label="Close"><i data-icon="xmark" data-size="22"></i></button>
+        </div>
+        <div class="ch-sheet__body">
+          <div id="detail-content"></div>
+        </div>
+      </dialog>
+
+      <dialog class="ch-sheet" id="confirm-sheet" aria-labelledby="confirm-title">
+        <form id="scan-confirm-form" novalidate>
+          <div class="ch-sheet__grip" aria-hidden="true"></div>
+          <div class="sheet-heading ch-sheet__head">
+            <h2 id="confirm-title" class="ch-sheet__title">Check and add</h2>
+            <button id="cancel-scan" type="button" class="ch-sheet__close" aria-label="Close"><i data-icon="xmark" data-size="22"></i></button>
+          </div>
+          <div class="ch-sheet__body">
+            <div class="ch-result">
+              <img id="result-photo" class="ch-result__photo" alt="Your photo" hidden>
+              <div class="ch-result__id">
+                <label class="ch-sr" for="result-name">Food name</label>
+                <textarea class="ch-result__name" id="result-name" rows="1" maxlength="80" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" spellcheck="false" placeholder="Name" required></textarea>
+                <p id="confidence" class="ch-result__meta"></p>
+              </div>
+            </div>
+            <div class="ch-nums">
+              <label class="ch-num ch-num--kcal"><span class="ch-num__k">Energy<small>kcal</small></span><input id="result-kcal" type="number" inputmode="decimal" min="1" max="50000" step="any" required></label>
+              <label class="ch-num ch-num--g"><span class="ch-num__k">Weight<small>g</small></span><input id="result-grams" type="number" inputmode="decimal" min="1" max="20000" step="any" placeholder="–"></label>
+              <label class="ch-num ch-num--p"><span class="ch-num__k">Protein<small>g</small></span><input id="result-protein" type="number" inputmode="decimal" min="0" max="5000" step="any"></label>
+              <label class="ch-num ch-num--c"><span class="ch-num__k">Carbs<small>g</small></span><input id="result-carbs" type="number" inputmode="decimal" min="0" max="5000" step="any"></label>
+              <label class="ch-num ch-num--f"><span class="ch-num__k">Fat<small>g</small></span><input id="result-fat" type="number" inputmode="decimal" min="0" max="5000" step="any"></label>
+            </div>
+            <p id="result-hint" class="ch-hint ch-result__hint">Change the weight and the rest follows.</p>
+            <details id="result-parts" class="ch-sub ch-parts" hidden>
+              <summary id="result-parts-title">What’s in it</summary>
+              <ul id="result-parts-list"></ul>
+            </details>
+            <div class="ch-field" id="scan-meal-field">
+              <label class="ch-label" for="scan-meal">Meal</label>
+              <select class="ch-input" id="scan-meal">
+                <option>Lunch</option>
+                <option>Dinner</option>
+                <option>Snacks</option>
+              </select>
+            </div>
+            <button id="confirm-log" class="primary ch-btn ch-btn--primary ch-btn--block" type="submit">Log it</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog class="ch-sheet ch-builder" id="builder-sheet" aria-labelledby="builder-title">
+        <div class="ch-sheet__grip" aria-hidden="true"></div>
+        <div class="sheet-heading ch-sheet__head">
+          <h2 id="builder-title" class="ch-sheet__title">Custom meal</h2>
+          <button type="button" class="ch-sheet__close" data-close="builder-sheet" aria-label="Close"><i data-icon="xmark" data-size="22"></i></button>
+        </div>
+        <div class="ch-sheet__body" id="builder-body"></div>
+      </dialog>
+
+      <div class="ch-toasts" id="toasts">
+        <p id="celebration" class="celebration ch-toast" role="status" hidden></p>
+        <p id="message" class="message ch-toast" role="status"></p>
+      </div>
+      <div id="undo-toast" class="ch-toast ch-toast--bottom" role="status" hidden></div>
+    </div>
+  </body>
+</html>
